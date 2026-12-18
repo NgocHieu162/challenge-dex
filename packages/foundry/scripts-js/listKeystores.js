@@ -47,6 +47,7 @@ async function listKeystores(selectMessage = "Select a keystore (enter the numbe
     process.exit(1);
   } finally {
     rl.close();
+    await new Promise(resolve => setImmediate(resolve));
   }
 }
 

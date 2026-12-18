@@ -100,6 +100,7 @@ async function selectOrCreateKeystore() {
   } finally {
     // Ensure readline is closed
     rl.close();
+    await new Promise(resolve => setImmediate(resolve));
   }
 }
 

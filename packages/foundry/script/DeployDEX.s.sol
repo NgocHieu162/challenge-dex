@@ -14,10 +14,10 @@ contract DeployDEX is ScaffoldETHDeploy {
         console.logString(string.concat("DEX deployed at: ", vm.toString(address(dex))));
 
         // CHECKPOINT 2: Uncomment and replace YOUR_FRONTEND_ADDRESS to send 10 BAL to your frontend
-        // balloons.transfer(YOUR_FRONTEND_ADDRESS, 10 ether);
+        balloons.transfer(0x4a23c8a5d6eD232e69fE6e36e1Af89B52ED9349d, 10 ether);
 
         // CHECKPOINT 3: Uncomment below to seed initial liquidity after implementing init()
-        // balloons.approve(address(dex), 100 ether);
-        // dex.init{value: 5 ether}(5 ether);
+        balloons.approve(address(dex), 0.01 ether);
+        dex.init{value: 0.01 ether}(0.01 ether);
     }
 }
