@@ -18,6 +18,6 @@ contract DeployDEX is ScaffoldETHDeploy {
 
         // CHECKPOINT 3: Uncomment below to seed initial liquidity after implementing init()
         balloons.approve(address(dex), 0.01 ether);
-        dex.init{value: 0.01 ether}(0.01 ether);
+        dex.init{ value: 0.01 ether }(0.01 ether);
     }
 }

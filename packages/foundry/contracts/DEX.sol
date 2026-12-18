@@ -34,9 +34,10 @@ contract DEX {
     event EthToTokenSwap(address swapper, uint256 tokenOutput, uint256 ethInput);
     event TokenToEthSwap(address swapper, uint256 tokensInput, uint256 ethOutput);
     event LiquidityProvided(address liquidityProvider, uint256 liquidityMinted, uint256 ethInput, uint256 tokensInput);
-    event LiquidityRemoved(address liquidityRemover, uint256 liquidityWithdrawn, uint256 tokensOutput, uint256 ethOutput);
-    
-    
+    event LiquidityRemoved(
+        address liquidityRemover, uint256 liquidityWithdrawn, uint256 tokensOutput, uint256 ethOutput
+    );
+
     ///////////////////
     /// Constructor ///
     ///////////////////
@@ -93,7 +94,7 @@ contract DEX {
         uint256 tokenReserve = token.balanceOf(address(this));
         ethOutput = price(tokenInput, tokenReserve, address(this).balance);
         if (!token.transferFrom(msg.sender, address(this), tokenInput)) revert TokenTransferFailed();
-        (bool sent, ) = msg.sender.call{ value: ethOutput }("");
+        (bool sent,) = msg.sender.call{ value: ethOutput }("");
         if (!sent) revert EthTransferFailed(msg.sender, ethOutput);
         emit TokenToEthSwap(msg.sender, tokenInput, ethOutput);
         return ethOutput;
@@ -123,16 +124,16 @@ contract DEX {
     function withdraw(uint256 amount) public returns (uint256 ethAmount, uint256 tokenAmount) {
         uint256 availableLp = liquidity[msg.sender];
         if (availableLp < amount) revert InsufficientLiquidity(availableLp, amount);
-            uint256 ethReserve = address(this).balance;
-            uint256 tokenReserve = token.balanceOf(address(this));
+        uint256 ethReserve = address(this).balance;
+        uint256 tokenReserve = token.balanceOf(address(this));
 
         uint256 ethWithdrawn = amount * ethReserve / totalLiquidity;
         uint256 tokensWithdrawn = amount * tokenReserve / totalLiquidity;
 
-            liquidity[msg.sender] -= amount;
-            totalLiquidity -= amount;
+        liquidity[msg.sender] -= amount;
+        totalLiquidity -= amount;
 
-            (bool sent, ) = payable(msg.sender).call{ value: ethWithdrawn }("");
+        (bool sent,) = payable(msg.sender).call{ value: ethWithdrawn }("");
         if (!sent) revert EthTransferFailed(msg.sender, ethWithdrawn);
         if (!token.transfer(msg.sender, tokensWithdrawn)) revert TokenTransferFailed();
 
